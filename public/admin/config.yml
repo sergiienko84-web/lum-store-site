@@ -1,0 +1,53 @@
+# Editor degli articoli — Sveltia CMS
+# Редактор статей. Репозиторій: sergiienko84-web/lum-store-site
+backend:
+  name: github
+  repo: sergiienko84-web/lum-store-site
+  branch: main
+
+media_folder: public/images/articles
+public_folder: /images/articles
+
+i18n:
+  structure: multiple_folders
+  locales: [it, en, uk]
+  default_locale: it
+
+collections:
+  - name: articles
+    label: Approfondimenti · Статті
+    label_singular: Articolo · Стаття
+    folder: content/articles
+    create: true
+    i18n: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{date}} · {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: "Titolo · Заголовок", name: title, widget: string, i18n: true }
+      - { label: "Descrizione breve (SEO) · Короткий опис", name: description, widget: text, i18n: true, hint: "1–2 frasi, fino a ~160 caratteri. / 1–2 речення." }
+      - { label: "Data di pubblicazione · Дата публікації", name: date, widget: datetime, time_format: false, format: "YYYY-MM-DD", i18n: duplicate }
+      - { label: "Aggiornato il · Оновлено", name: updated, widget: datetime, time_format: false, format: "YYYY-MM-DD", required: false, i18n: duplicate }
+      - { label: "Autore · Автор", name: author, widget: string, default: "Viacheslav Sergiienko", i18n: duplicate }
+      - { label: "Immagine di copertina · Обкладинка", name: image, widget: image, required: false, i18n: duplicate }
+      - { label: "Descrizione dell’immagine · Опис зображення", name: image_alt, widget: string, required: false, i18n: true }
+      - { label: "Bozza (non pubblicare) · Чернетка", name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
+      - { label: "Testo · Текст", name: body, widget: markdown, i18n: true }
+
+  - name: settings
+    label: Impostazioni · Налаштування
+    editor: { preview: false }
+    files:
+      - name: settings
+        label: Dati dell’impresa · Дані компанії
+        file: content/settings.json
+        format: json
+        fields:
+          - { label: "Email di lavoro · Робоча пошта", name: email, widget: string, required: false }
+          - { label: "PEC", name: pec, widget: string, required: false }
+          - { label: "Indirizzo della sede · Адреса (вулиця, номер, CAP, місто)", name: address, widget: string, required: false }
+          - { label: "Numero REA (es. BG-123456)", name: rea, widget: string, required: false }
+          - { label: "Google Search Console: codice di verifica (solo content)", name: googleSiteVerification, widget: string, required: false }
+          - { label: "Bing Webmaster: codice di verifica", name: bingSiteVerification, widget: string, required: false }

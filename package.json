@@ -1,0 +1,16 @@
+{
+  "name": "lum-store-site",
+  "version": "1.0.0",
+  "description": "Level Up Marketplaces — lum-store.com",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "PREVIEW=1 node build.mjs"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.12"
+  },
+  "private": true
+}
