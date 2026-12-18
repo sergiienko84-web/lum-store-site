@@ -14,6 +14,7 @@ function ctx(s, lang) {
     address: s.address ? `${s.address}` : todo(miss.address),
     email: s.email ? `<a href="mailto:${s.email}">${s.email}</a>` : todo(miss.email),
     pec: s.pec ? `, PEC <a href="mailto:${s.pec}">${s.pec}</a>` : '',
+    rea: s.rea ? `, REA ${s.rea}` : '',
   };
 }
 
@@ -28,7 +29,7 @@ export function privacy(lang, s) {
     body: `
 <p>Questa informativa descrive come vengono trattati i dati personali di chi visita il sito <strong>lum-store.com</strong>, ai sensi dell’art. 13 del Regolamento (UE) 2016/679 (GDPR).</p>
 <h2>Titolare del trattamento</h2>
-<p>${SITE.legalName} (Level Up Marketplaces), impresa individuale, P.IVA ${SITE.vat}, ${c.address}. Contatto: ${c.email}${c.pec}.</p>
+<p>${SITE.legalName} (Level Up Marketplaces), impresa individuale, P.IVA ${SITE.vat}${c.rea}, ${c.address}. Contatto: ${c.email}${c.pec}.</p>
 <h2>Quali dati trattiamo</h2>
 <p><strong>Dati di navigazione.</strong> Il sito è ospitato da GitHub Pages. Per funzionare e per motivi di sicurezza, il fornitore del servizio registra automaticamente alcuni dati tecnici delle richieste, come l’indirizzo IP, la data e l’ora, la pagina richiesta e il tipo di browser. Il sito non utilizza strumenti di statistica, pubblicità o profilazione.</p>
 <p><strong>Dati inviati volontariamente.</strong> Se ci scrivi via email, trattiamo l’indirizzo e le informazioni contenute nel messaggio solo per rispondere.</p>
@@ -57,7 +58,7 @@ export function privacy(lang, s) {
 <p class="small">This is a translation. In case of differences, the Italian version prevails.</p>
 <p>This notice explains how personal data of visitors to <strong>lum-store.com</strong> is processed, under Article 13 of Regulation (EU) 2016/679 (GDPR).</p>
 <h2>Data controller</h2>
-<p>${SITE.legalName} (Level Up Marketplaces), sole proprietorship, VAT no. ${SITE.vat}, ${c.address}. Contact: ${c.email}${c.pec}.</p>
+<p>${SITE.legalName} (Level Up Marketplaces), sole proprietorship, VAT no. ${SITE.vat}${c.rea}, ${c.address}. Contact: ${c.email}${c.pec}.</p>
 <h2>What data we process</h2>
 <p><strong>Browsing data.</strong> The site is hosted on GitHub Pages. To operate the service and keep it secure, the provider automatically logs some technical data about requests, such as IP address, date and time, the page requested and the browser type. The site uses no analytics, advertising or profiling tools.</p>
 <p><strong>Data you send us.</strong> If you email us, we use your address and the content of your message only to reply.</p>
@@ -86,7 +87,7 @@ export function privacy(lang, s) {
 <p class="small">Це переклад. У разі розбіжностей переважає італійська версія.</p>
 <p>Цей документ пояснює, як обробляються персональні дані відвідувачів сайту <strong>lum-store.com</strong> відповідно до ст. 13 Регламенту (ЄС) 2016/679 (GDPR).</p>
 <h2>Контролер даних</h2>
-<p>${SITE.legalName} (Level Up Marketplaces), індивідуальне підприємство, P.IVA ${SITE.vat}, ${c.address}. Контакт: ${c.email}${c.pec}.</p>
+<p>${SITE.legalName} (Level Up Marketplaces), індивідуальне підприємство, P.IVA ${SITE.vat}${c.rea}, ${c.address}. Контакт: ${c.email}${c.pec}.</p>
 <h2>Які дані ми обробляємо</h2>
 <p><strong>Технічні дані відвідування.</strong> Сайт розміщено на GitHub Pages. Для роботи сервісу та безпеки провайдер автоматично записує деякі технічні дані запитів: IP-адресу, дату й час, запитану сторінку та тип браузера. Сайт не використовує аналітику, рекламу чи профілювання.</p>
 <p><strong>Дані, які ви надсилаєте самі.</strong> Якщо ви пишете нам електронною поштою, ми використовуємо вашу адресу та зміст листа лише для відповіді.</p>
