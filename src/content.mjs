@@ -139,7 +139,7 @@ export const PAGES = {
     home: {
       title: 'Level Up Marketplaces · Commercio digitale a Bergamo, dal 2024',
       description: 'Level Up Marketplaces è un’attività indipendente di e-commerce fondata nel 2024 a Bergamo da Viacheslav Sergiienko. Vendita sui marketplace, Amazon e logistica FBA.',
-      h1: 'Commercio digitale. Esperienza. Visione.',
+      h1: 'Il futuro del commercio è digitale.',
       lead: 'Operiamo nel settore dell’e-commerce dal 2024, con un approccio orientato alla qualità, all’efficienza e alla crescita sostenibile.',
       introTitle: 'Un’attività indipendente di commercio elettronico',
       intro: 'Level Up Marketplaces è un’attività indipendente fondata nel 2024 a Bergamo da Viacheslav Sergiienko. Vendiamo prodotti attraverso i marketplace online, con Amazon come canale principale e l’Italia come mercato di riferimento.',
@@ -203,7 +203,7 @@ export const PAGES = {
     home: {
       title: 'Level Up Marketplaces · Digital commerce from Bergamo, since 2024',
       description: 'Level Up Marketplaces is an independent e-commerce business founded in 2024 in Bergamo, Italy, by Viacheslav Sergiienko. Marketplace selling, Amazon and FBA logistics.',
-      h1: 'Digital commerce. Experience. Vision.',
+      h1: 'The future of commerce is digital.',
       lead: 'We have been working in e-commerce since 2024, with an approach focused on quality, efficiency and sustainable growth.',
       introTitle: 'An independent e-commerce business',
       intro: 'Level Up Marketplaces is an independent business founded in 2024 in Bergamo, Italy, by Viacheslav Sergiienko. We sell products through online marketplaces, with Amazon as our main channel and Italy as our main market.',
@@ -267,7 +267,7 @@ export const PAGES = {
     home: {
       title: 'Level Up Marketplaces · Цифрова торгівля з Бергамо, з 2024 року',
       description: 'Level Up Marketplaces — незалежний бізнес у сфері електронної комерції, заснований у 2024 році в Бергамо (Італія) Вʼячеславом Сергієнком. Продаж через маркетплейси, Amazon і FBA.',
-      h1: 'Цифрова торгівля. Досвід. Бачення.',
+      h1: 'Майбутнє торгівлі — цифрове.',
       lead: 'Ми працюємо у сфері електронної комерції з 2024 року з підходом, орієнтованим на якість, ефективність і сталий розвиток.',
       introTitle: 'Незалежний бізнес у сфері електронної комерції',
       intro: 'Level Up Marketplaces — незалежний бізнес, заснований у 2024 році в Бергамо (Італія) Вʼячеславом Сергієнком. Ми продаємо товари через онлайн-маркетплейси; основний канал — Amazon, основний ринок — Італія.',
