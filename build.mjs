@@ -54,7 +54,7 @@ function baseGraph(lang) {
     '@type': 'Organization', '@id': ORG_ID, name: SITE.name, legalName: SITE.legalName, url: SITE.url + '/',
     logo: { '@type': 'ImageObject', url: abs('/images/icon-512.png'), width: 512, height: 512 },
     image: abs('/images/og-image.jpg'), foundingDate: SITE.founded, founder: { '@id': PERSON_ID },
-    vatID: SITE.vat, address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country, ...(settings.address ? { streetAddress: settings.address } : {}) },
+    vatID: SITE.vat, address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country, ...(settings.address ? { streetAddress: settings.address.split(',')[0].trim(), postalCode: (settings.address.match(/\b\d{5}\b/) || [])[0] } : {}) },
     areaServed: 'IT', knowsAbout: ['E-commerce', 'Amazon', 'Fulfillment by Amazon', 'Online marketplaces', 'Inventory management'],
     sameAs: [SITE.links.amazon],
     ...(settings.email ? { email: settings.email } : {}),
