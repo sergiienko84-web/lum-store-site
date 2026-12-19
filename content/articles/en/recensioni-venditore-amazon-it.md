@@ -3,7 +3,7 @@ title: "How often do buyers leave feedback on Amazon.it? My experience as a sell
 description: "41 seller feedback ratings from about 17,000 orders since 2024: the numbers from my Amazon.it store, a comparison with Etsy, and why buying reviews is a bad idea."
 date: 2026-12-19
 author: Viacheslav Sergiienko
-draft: true
+draft: false
 ---
 Why do buyers on Amazon leave feedback so rarely? Sooner or later almost every seller asks this question. I was looking at the sales in my Amazon.it store too, trying to understand: are people unhappy, or do most of them simply buy, use the product and never write anything?
 

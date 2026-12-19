@@ -3,7 +3,7 @@ title: "Quanto spesso i clienti lasciano un feedback su Amazon.it? La mia esperi
 description: "41 feedback sul venditore su circa 17.000 ordini dal 2024: i numeri del mio negozio su Amazon.it, il confronto con Etsy e perché non conviene comprare recensioni."
 date: 2026-12-19
 author: Viacheslav Sergiienko
-draft: true
+draft: false
 ---
 Perché su Amazon i clienti lasciano così raramente un feedback? È una domanda che prima o poi si pone quasi ogni venditore. Anch’io guardavo le vendite del mio negozio su Amazon.it e cercavo di capire: i clienti sono insoddisfatti, oppure la maggior parte semplicemente compra, usa il prodotto e non scrive nulla?
 
