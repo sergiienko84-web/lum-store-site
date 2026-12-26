@@ -52,7 +52,7 @@ p{margin:0 0 1em}
 .hero .lead{font-size:clamp(18px,1.8vw,21px);color:#d7d9ea;max-width:36em}
 .hero .meta{margin-top:28px;font-size:14px;color:#aeb2cf;display:flex;gap:8px 22px;flex-wrap:wrap}
 .hero .meta span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--yellow);margin-right:9px;vertical-align:1px}
-.hero .mark{justify-self:center;width:min(100%,380px)}
+.hero .mark{justify-self:center;width:min(100%,380px);height:auto;fill:var(--yellow);overflow:visible}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .mark{width:96px;justify-self:start;order:-1}}
 
 .pagehead{background:var(--navy);color:var(--white)}
@@ -67,7 +67,7 @@ p{margin:0 0 1em}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
 .sec-head h2{margin:0}
 .more{font-weight:700;text-decoration:none;white-space:nowrap}
-.more::after{content:" →"}
+.more::after{content:"→";display:inline-block;margin-left:.3em}
 .more:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 @media(max-width:820px){.two{grid-template-columns:1fr}}
@@ -97,7 +97,7 @@ p{margin:0 0 1em}
 .card h3{margin-bottom:8px}
 
 .quote{font-size:clamp(26px,3.6vw,42px);font-weight:700;line-height:1.25;letter-spacing:-.02em;max-width:24ch;margin:0 0 28px}
-.quote mark{background:linear-gradient(transparent 62%,var(--yellow) 62%);color:inherit}
+.quote mark{background:linear-gradient(transparent 62%,var(--yellow) 62%) 0 0/100% 100% no-repeat;color:inherit}
 
 .founder{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .founder img{border-radius:16px;aspect-ratio:4/5;object-fit:cover;width:100%}
@@ -147,4 +147,40 @@ mark.todo{background:#fff6a8;padding:1px 6px;border-radius:4px;font-weight:600;c
 .foot a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--yellow)}
 .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13px;color:#9da1c0;display:flex;gap:6px 18px;flex-wrap:wrap}
 @media(max-width:760px){.foot .wrap{grid-template-columns:1fr 1fr}.foot .wrap>div:first-child{grid-column:1/-1}}
+/* movimento: solo transform/opacity, il testo della prima schermata non viene mai nascosto */
+.hero{position:relative}
+.hero .wrap{position:relative}
+.steps{position:absolute;inset:0;display:flex;align-items:flex-end}
+.steps i{flex:1;background:linear-gradient(#1a2160,rgba(26,33,96,0));opacity:.55;transform-origin:bottom}
+.steps i:nth-child(1){height:12%}.steps i:nth-child(2){height:22%}.steps i:nth-child(3){height:32%}.steps i:nth-child(4){height:43%}
+.steps i:nth-child(5){height:54%}.steps i:nth-child(6){height:66%}.steps i:nth-child(7){height:79%}.steps i:nth-child(8){height:93%}
+.card .n{transition:background-color .2s,color .2s}
+@media(hover:hover){.card:hover .n{background:var(--yellow);color:var(--navy)}}
+.card:active .n{background:var(--yellow);color:var(--navy)}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ .top{view-transition-name:top}
+ .steps i{animation:step .9s cubic-bezier(.2,.7,.2,1) backwards}
+ .steps i:nth-child(2){animation-delay:.07s}.steps i:nth-child(3){animation-delay:.14s}.steps i:nth-child(4){animation-delay:.21s}.steps i:nth-child(5){animation-delay:.28s}
+ .steps i:nth-child(6){animation-delay:.35s}.steps i:nth-child(7){animation-delay:.42s}.steps i:nth-child(8){animation-delay:.49s}
+ .hero .mark path{animation:levelup .8s cubic-bezier(.25,1.3,.4,1) .15s backwards}
+ .hero .mark path+path{animation-delay:.45s}
+ .more::after,.links a::after,.post h3{transition:transform .25s}
+ .more:active,.links a:active,.post:active,.burger:active,.langs a:active{opacity:.65}
+ .top.open .nav a{animation:drop .3s backwards}
+ .top.open .nav a:nth-child(2){animation-delay:.04s}.top.open .nav a:nth-child(3){animation-delay:.08s}.top.open .nav a:nth-child(4){animation-delay:.12s}.top.open .nav a:nth-child(5){animation-delay:.16s}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .more:hover::after{transform:translateX(5px)}
+ .links a:hover::after{transform:translate(3px,-3px)}
+ .post:hover h3{transform:translateX(6px)}
+}
+@keyframes step{from{transform:scaleY(0)}}
+@keyframes levelup{from{opacity:0;transform:translateY(90px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+/* barra di lettura negli articoli */
+@supports(animation-timeline:scroll()){
+ .reading .top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--yellow);transform-origin:left;animation:read linear both;animation-timeline:scroll(root)}
+}
+@keyframes read{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

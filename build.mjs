@@ -106,9 +106,10 @@ ${verify}
 <link rel="alternate" type="application/rss+xml" title="${SITE.name} · ${t.nav.articles}" href="${ROUTES.articles[lang]}feed.xml">
 <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script src="/motion.js" defer></script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
 </head>
-<body>
+<body${ogType === 'article' ? ' class="reading"' : ''}>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top" id="top">
 <div class="wrap">
@@ -147,6 +148,8 @@ ${body}
 </html>`;
 }
 
+// Simbolo del logo in due pezzi (la L e la U), per l'animazione della prima schermata
+const MARK = '<svg class="mark" viewBox="0 0 404 400" width="404" height="400" aria-hidden="true" focusable="false"><path d="M2 168H94V320H274V399H2Z"/><path d="M145 86H274V167H227V238H289V1H403V241A61 61 0 0 1 342 302H145Z"/></svg>';
 const pagehead = (h1, lead, crumbs = '') => `<section class="pagehead"><div class="wrap">${crumbs}<h1>${h1}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}</div></section>`;
 const cards = (items) => `<ol class="grid">${items.map(([h, p], i) => `<li class="card"><span class="n" aria-hidden="true">${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>`;
 const factsDl = (facts) => `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
@@ -165,10 +168,10 @@ for (const lang of LANGS) {
   {
     const p = P.home;
     const body = `
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="steps" aria-hidden="true">${'<i></i>'.repeat(8)}</div><div class="wrap">
 <div><h1>${p.h1}</h1><p class="lead">${p.lead}</p>
 <p class="meta"><span>${SITE.name}</span><span>${p.facts[1][1]}</span><span>${p.facts[0][1]}</span></p></div>
-<img class="mark" src="/images/mark.png" alt="" width="404" height="400">
+${MARK}
 </div></section>
 <section class="sec"><div class="wrap">
 <div class="two"><h2>${p.introTitle}</h2><div><p class="big">${p.intro}</p><a class="more" href="${R('about')}">${t.nav.about}</a></div></div>
